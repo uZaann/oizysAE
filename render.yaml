@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: oizysae
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: DEFAULT_MODEL
+        value: gemini-2.5-pro
+      - key: AUTO_FALLBACK
+        value: "true"
+      - key: ANTI_DUPE_THRESHOLD
+        value: "0.75"
+      - key: ANTI_DUPE_SCOPE
+        value: global
+      - key: RENDER
+        value: "true"

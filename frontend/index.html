@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>oizysAE — AERIS Nexus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/material-darker.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/rust.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── LOADING SCREEN ─────────────────────────────────────── -->
+<div class="loader" id="loader">
+  <div class="loader-scanlines"></div>
+  <div class="loader-content">
+    <div class="loader-logo">
+      <svg class="loader-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <path class="lsvg-r1" d="M70 8L126 40V104L70 136L14 104V40Z"
+          stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+        <!-- Mid ring -->
+        <path class="lsvg-r2" d="M70 22L112 46V94L70 118L28 94V46Z"
+          stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Inner ring -->
+        <path class="lsvg-r3" d="M70 38L100 55V89L70 106L40 89V55Z"
+          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Core fill -->
+        <path class="lsvg-core" d="M70 52L88 62V82L70 92L52 82V62Z"
+          fill="currentColor" opacity="0.12"/>
+        <!-- Core stroke -->
+        <path class="lsvg-core-s" d="M70 52L88 62V82L70 92L52 82V62Z"
+          stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Center dot -->
+        <circle class="lsvg-dot" cx="70" cy="70" r="3" fill="currentColor"/>
+        <!-- Orbit dots -->
+        <circle class="lsvg-orb1" cx="70" cy="28" r="2" fill="currentColor" opacity="0.6"/>
+        <circle class="lsvg-orb2" cx="112" cy="46" r="2" fill="currentColor" opacity="0.6"/>
+        <circle class="lsvg-orb3" cx="112" cy="94" r="2" fill="currentColor" opacity="0.6"/>
+        <circle class="lsvg-orb4" cx="70" cy="112" r="2" fill="currentColor" opacity="0.6"/>
+        <circle class="lsvg-orb5" cx="28" cy="94" r="2" fill="currentColor" opacity="0.6"/>
+        <circle class="lsvg-orb6" cx="28" cy="46" r="2" fill="currentColor" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="loader-wordmark">
+      <span class="lw-izys">oizys</span><span class="lw-ae">AE</span>
+    </div>
+    <div class="loader-ecosystem">AERIS NEXUS · CODING INTELLIGENCE</div>
+
+    <div class="loader-progress-wrap">
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-status" id="loaderStatus">Initializing core systems...</div>
+    </div>
+
+    <div class="loader-ver">v1.0.0</div>
+  </div>
+</div>
+
+<!-- ── NOISE + GRID ───────────────────────────────────────── -->
+<div class="noise"></div>
+<canvas id="gridCanvas" class="grid-canvas"></canvas>
+
+<!-- ── SHORTCUTS OVERLAY ──────────────────────────────────── -->
+<div class="shortcuts-overlay" id="shortcutsOverlay" onclick="toggleShortcuts()">
+  <div class="shortcuts-panel" onclick="event.stopPropagation()">
+    <div class="sp-header">
+      <span>Keyboard Shortcuts</span>
+      <button onclick="toggleShortcuts()">✕</button>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-row"><kbd>Enter</kbd><span>Send message</span></div>
+      <div class="sp-row"><kbd>Shift</kbd><kbd>Enter</kbd><span>New line</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>K</kbd><span>New session</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>/</kbd><span>Focus input</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>E</kbd><span>Export chat</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>R</kbd><span>Retry last prompt</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>T</kbd><span>Switch theme</span></div>
+      <div class="sp-row"><kbd>Ctrl</kbd><kbd>?</kbd><span>This panel</span></div>
+      <div class="sp-row"><kbd>Alt</kbd><kbd>1–6</kbd><span>Switch mode</span></div>
+      <div class="sp-row"><kbd>Esc</kbd><span>Close panels</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEADER ─────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-left">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L28 9V23L16 30L4 23V9Z" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <path d="M16 7L24 12V20L16 25L8 20V12Z" stroke="currentColor" stroke-width="1.3" opacity="0.65"/>
+          <path d="M16 12L20 14.5V19.5L16 22L12 19.5V14.5Z" fill="currentColor" opacity="0.18"/>
+          <path d="M16 12L20 14.5V19.5L16 22L12 19.5V14.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="logo-text-wrap">
+        <div class="logo-wordmark">
+          <span class="lw-thin">oizys</span><span class="lw-bold">AE</span>
+        </div>
+        <div class="logo-sub">AERIS NEXUS · v1.0.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <div class="breadcrumb">
+      <span id="sessionLabel">—</span>
+      <span class="bc-sep">›</span>
+      <span id="modeLabel" class="bc-mode">generate</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusLabel">INIT</span>
+    </div>
+    <div class="model-pill" id="modelPill">—</div>
+    <div class="dupe-pill" id="dupePill">∅ UNIQUE</div>
+    <button class="icon-btn theme-toggle-btn" id="themeBtn" onclick="cycleTheme()" title="Switch theme (Ctrl+T)">
+      <span id="themeIcon" class="theme-icon-txt">◑</span>
+    </button>
+    <button class="icon-btn" onclick="toggleShortcuts()" title="Shortcuts (Ctrl+?)">
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+        <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M4 7h1M7 7h1M10 7h1M4 10h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ── LAYOUT ──────────────────────────────────────────────── -->
+<div class="layout" id="layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+
+      <div class="sb-section">
+        <div class="sb-label">Session</div>
+        <div class="session-card">
+          <div class="sc-id" id="sessionId">—</div>
+          <div class="sc-meta" id="sessionMeta">No messages</div>
+        </div>
+        <button class="sb-btn" onclick="newSession()">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none">
+            <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          New Session <kbd class="kb">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Mode</div>
+        <div class="mode-grid">
+          <button class="mode-btn active" data-mode="generate"  data-key="1" onclick="setMode(this)"><span class="mode-icon">⌥</span><span>Generate</span><kbd class="kb">Alt 1</kbd></button>
+          <button class="mode-btn"        data-mode="debug"     data-key="2" onclick="setMode(this)"><span class="mode-icon">⚠</span><span>Debug</span><kbd class="kb">Alt 2</kbd></button>
+          <button class="mode-btn"        data-mode="review"    data-key="3" onclick="setMode(this)"><span class="mode-icon">◎</span><span>Review</span><kbd class="kb">Alt 3</kbd></button>
+          <button class="mode-btn"        data-mode="refactor"  data-key="4" onclick="setMode(this)"><span class="mode-icon">↺</span><span>Refactor</span><kbd class="kb">Alt 4</kbd></button>
+          <button class="mode-btn"        data-mode="explain"   data-key="5" onclick="setMode(this)"><span class="mode-icon">◈</span><span>Explain</span><kbd class="kb">Alt 5</kbd></button>
+          <button class="mode-btn"        data-mode="architect" data-key="6" onclick="setMode(this)"><span class="mode-icon">⬡</span><span>Architect</span><kbd class="kb">Alt 6</kbd></button>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Language</div>
+        <div class="lang-wrap">
+          <div class="lang-chip active" onclick="toggleLang(this)">JS/TS</div>
+          <div class="lang-chip" onclick="toggleLang(this)">Python</div>
+          <div class="lang-chip" onclick="toggleLang(this)">Rust</div>
+          <div class="lang-chip" onclick="toggleLang(this)">Go</div>
+          <div class="lang-chip" onclick="toggleLang(this)">C/C++</div>
+          <div class="lang-chip" onclick="toggleLang(this)">Java</div>
+          <div class="lang-chip" onclick="toggleLang(this)">SQL</div>
+          <div class="lang-chip" onclick="toggleLang(this)">Any</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Model</div>
+        <div class="model-list" id="modelList">
+          <div class="model-item active" data-model="auto" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-purple)"></div>
+            <div class="mi-info"><div class="mi-name">Auto Route</div><div class="mi-desc">Best model per task</div></div>
+            <div class="mi-badge">AUTO</div>
+          </div>
+          <div class="model-item" data-model="gemini-2.5-pro" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-green)"></div>
+            <div class="mi-info"><div class="mi-name">Gemini 2.5 Pro</div><div class="mi-desc">Complex · Architecture</div></div>
+            <div class="mi-badge">PRO</div>
+          </div>
+          <div class="model-item" data-model="qwen-coder-32b" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-blue)"></div>
+            <div class="mi-info"><div class="mi-name">Qwen 2.5 Coder 32B</div><div class="mi-desc">Pure coding specialist</div></div>
+            <div class="mi-badge">CODE</div>
+          </div>
+          <div class="model-item" data-model="groq-deepseek-r1" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-pink)"></div>
+            <div class="mi-info"><div class="mi-name">DeepSeek R1</div><div class="mi-desc">Deep reasoning · Groq</div></div>
+            <div class="mi-badge">R1</div>
+          </div>
+          <div class="model-item" data-model="gemini-2.5-flash" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-yellow)"></div>
+            <div class="mi-info"><div class="mi-name">Gemini 2.5 Flash</div><div class="mi-desc">Fast · Medium tasks</div></div>
+            <div class="mi-badge">FAST</div>
+          </div>
+          <div class="model-item" data-model="groq-llama-3.3" onclick="selectModel(this)">
+            <div class="mi-dot" style="background:var(--mi-orange)"></div>
+            <div class="mi-info"><div class="mi-name">Llama 3.3 70B</div><div class="mi-desc">Ultra-fast · Groq</div></div>
+            <div class="mi-badge">⚡</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Anti-Duplicate Engine</div>
+        <div class="antidupe-card">
+          <div class="ad-row"><div class="ad-indicator"></div><span>Active · Global Scope</span></div>
+          <div class="ad-stat" id="adStat">0 checks · 0 caught</div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Theme</div>
+        <div class="theme-btns" id="themeBtns">
+          <button class="theme-chip active" data-theme="dark"   onclick="setTheme('dark')"  >Dark</button>
+          <button class="theme-chip"        data-theme="light"  onclick="setTheme('light')" >Light</button>
+          <button class="theme-chip"        data-theme="coding" onclick="setTheme('coding')">Coding</button>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-label">Actions</div>
+        <button class="sb-btn" onclick="retryLast()" id="retryBtn" disabled>
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none">
+            <path d="M2 8a6 6 0 1 1 1.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M2 12V8h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Retry Last <kbd class="kb">Ctrl R</kbd>
+        </button>
+        <button class="sb-btn" onclick="exportChat()">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none">
+            <path d="M8 2v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Export MD <kbd class="kb">Ctrl E</kbd>
+        </button>
+        <button class="sb-btn danger" onclick="clearChat()">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Clear Chat
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="chat-main">
+    <div class="messages" id="messages"></div>
+
+    <div class="input-zone" id="inputZone">
+      <div class="input-container">
+        <div class="input-wrap">
+          <textarea id="input" placeholder="// What are you building?" rows="1"
+            onkeydown="handleKey(event)" oninput="handleInput(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="send()" title="Send (Enter)">
+            <svg viewBox="0 0 20 20" fill="none" width="17" height="17">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-meta">
+          <div class="meta-left">
+            <span class="meta-tag" id="modeTag">⌥ generate</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-tag" id="langTag">JS/TS</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-tag ad-tag">∅ anti-dupe</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-tag stream-tag">⟳ streaming</span>
+          </div>
+          <div class="meta-right">
+            <span class="char-counter" id="charCounter">0</span>
+            <span class="meta-sep">·</span>
+            <span id="keyHint">↵ send · ⇧↵ newline</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
